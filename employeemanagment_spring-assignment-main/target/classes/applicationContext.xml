@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           https://www.springframework.org/schema/beans/spring-beans.xsd">
+    <bean id="employeeRepository"
+          class="com.assignment.repository.EmployeeRepository"
+          init-method="init"
+          destroy-method="destroy"/>
+    <bean id="employeeService" class="com.assignment.service.EmployeeService">
+        <property name="employeeRepository" ref="employeeRepository" />
+        <property name="employeeList">
+            <list>
+                <ref bean="employee1"/>
+                <ref bean="employee2"/>
+            </list>
+        </property>
+    </bean>
+
+    <bean id="employee1" class="com.assignment.model.Employee" scope="prototype">
+        <property name="employeeId" value="101" />
+        <property name="employeeName" value="Arun" />
+        <property name="department" value="IT" />
+        <property name="salary" value="55000" />
+    </bean>
+
+    <bean id="employee2" class="com.assignment.model.Employee" scope="prototype">
+        <property name="employeeId" value="102" />
+        <property name="employeeName" value="Suresh" />
+        <property name="department" value="HR" />
+        <property name="salary" value="48000" />
+    </bean>
+
+</beans>
